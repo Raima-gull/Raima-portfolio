@@ -35,7 +35,7 @@ export default {
       },
       fontFamily: {
         sans: ['DM Sans', 'sans-serif'],
-        serif: ['Playfair Display', 'Georgia', 'serif'],
+        serif: ['DM Sans', 'sans-serif'],
         mono: ['DM Mono', 'monospace'],
       },
       borderRadius: {
