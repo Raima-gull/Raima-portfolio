@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Raima Gull Portfolio"
+description = "A premium personal portfolio for Raima Gull, a software engineering student and aspiring developer, showcasing her projects, skills, education, journey, and contact information."
+version = "1.0.0"
+id = "artifacts/raima-gull-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19412
+
+[services.development]
+run = "pnpm --filter @workspace/raima-gull-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/raima-gull-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/raima-gull-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19412"
+BASE_PATH = "/"
